@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>贪吃蛇 Snake</title>
+    <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+    <div class="app">
+        <h1>贪吃蛇</h1>
+        <div class="toolbar">
+            <button id="startBtn">开始</button>
+            <button id="pauseBtn">暂停</button>
+            <button id="resetBtn">重开</button>
+            <label>
+                速度(ms):
+                <input id="speedInput" type="number" min="50" max="1000" step="10" value="150" />
+            </label>
+            <label>
+                网格:
+                <select id="gridSelect">
+                    <option value="20">20x20</option>
+                    <option value="24">24x24</option>
+                    <option value="28">28x28</option>
+                    <option value="32" selected>32x32</option>
+                    <option value="36">36x36</option>
+                </select>
+            </label>
+            <label>
+                边界:
+                <select id="wallMode">
+                    <option value="solid" selected>撞墙死亡</option>
+                    <option value="wrap">穿墙</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="stats">
+            <span>分数: <strong id="score">0</strong></span>
+            <span>长度: <strong id="length">0</strong></span>
+            <span>状态: <strong id="status">就绪</strong></span>
+        </div>
+
+        <canvas id="board" width="640" height="640"></canvas>
+
+        <div class="hint">方向键/WASD控制。手机可用屏幕方向键。</div>
+
+        <div class="touch">
+            <button data-dir="up">↑</button>
+            <div>
+                <button data-dir="left">←</button>
+                <button data-dir="down">↓</button>
+                <button data-dir="right">→</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./main.js"></script>
+    </body>
+    </html>
+
